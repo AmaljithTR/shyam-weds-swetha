@@ -4,9 +4,8 @@
   const $$ = (s) => document.querySelectorAll(s);
   const get = (path) => path.split(".").reduce((o, k) => o[k], D);
   const T = window.STRINGS;
-  // language: ?lang=ml in the link wins, then the last choice on this device
+  // language: every visit opens in Malayalam unless the link itself says ?lang=en
   let lang = new URLSearchParams(location.search).get("lang");
-  try { lang = lang || localStorage.getItem("lang"); } catch {}
   if (!T[lang]) lang = "ml";
   const say = (v) => (typeof v === "string" ? v : v[lang]);
   const el = (tag, props = {}, ...kids) => {
@@ -157,9 +156,9 @@
     const before = anchor.getBoundingClientRect();
     const ratio = Math.max(0, -before.top) / before.height;
     lang = lang === "en" ? "ml" : "en";
-    try { localStorage.setItem("lang", lang); } catch {}
+    // the choice lasts for this visit only, so reloading or sharing starts in Malayalam
     const url = new URL(location.href);
-    url.searchParams.set("lang", lang);
+    url.searchParams.delete("lang");
     try { history.replaceState(null, "", url); } catch {}
     apply();
     if (before.top < 0) {
