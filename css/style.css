@@ -24,11 +24,23 @@ button,.btn{font:400 .95rem Jost,Manjari,sans-serif;cursor:pointer}
 /* opening cover: monogram draws itself, then the sheet lifts away */
 #cover{position:fixed;inset:0;z-index:20;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;transition:transform 1.3s cubic-bezier(.77,0,.18,1);text-align:center;padding:1.5rem}
 #cover.open{transform:translateY(-101%);pointer-events:none}
-.mono{width:min(52vw,13rem);overflow:visible}
-.mono circle{fill:none;stroke:var(--gold);stroke-width:.8;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:center;animation:draw 2s var(--ease) forwards}
-.mono circle+circle{stroke-width:.4;animation-delay:.25s}
-.mono text{font:300 78px Cormorant,serif;fill:var(--ink);text-anchor:middle;opacity:0;animation:fade 1.2s .7s forwards}
-.mono .amp{font:italic 300 38px Cormorant,serif;fill:var(--gold)}
+/* monogram seal: the filigree ring unfurls and keeps turning, the rings draw, then the initials are written */
+#cover{gap:1.1rem}
+.seal{position:relative;width:min(78vw,19rem,42svh);aspect-ratio:1;flex:none}
+.halo{position:absolute;inset:0;animation:unfurl 2.6s var(--ease) both}
+.spin{animation:turn 70s linear infinite}
+.seal .art svg{stroke-width:1.4}
+.mono{position:absolute;inset:20%;width:60%;height:60%;overflow:visible}
+.mono circle{fill:none;stroke:var(--gold);stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:center;animation:draw 2s var(--ease) forwards}
+.mono circle+circle{stroke-width:.7;animation-delay:.25s}
+.mono text{font:300 78px Cormorant,serif;fill:var(--ink);fill-opacity:0;stroke:var(--ink);stroke-width:.7;stroke-dasharray:420;stroke-dashoffset:420;text-anchor:middle;animation:write 2.2s .9s ease-in-out forwards,ink 1s 2.3s forwards}
+.mono .amp{font:italic 300 38px Cormorant,serif;fill:var(--gold);stroke:var(--gold);animation-delay:1.5s,2.8s}
+.mono text:last-of-type{animation-delay:1.7s,3s}
+.flourish{width:min(70vw,17rem);flex:none}
+.flourish.flip{scale:1 -1}
+@keyframes unfurl{from{opacity:0;scale:.7;rotate:-110deg}to{opacity:1;scale:1;rotate:0deg}}
+@keyframes write{to{stroke-dashoffset:0}}
+@keyframes ink{to{fill-opacity:1}}
 .cover-names{font-size:1.7rem}
 
 /* hero */
@@ -137,7 +149,7 @@ footer h2{max-width:14em;margin:1rem auto 3.5rem}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .mono circle{stroke-dashoffset:0}.mono text{opacity:1}
+  .mono circle,.mono text{stroke-dashoffset:0}.mono text{fill-opacity:1}
   #statement span{opacity:1}
 }
 .date b{font-variant-numeric:lining-nums;line-height:1}
@@ -193,4 +205,10 @@ html:lang(ml) figcaption{font-size:1.5rem}
 .cover-title{font-size:1.15rem}
 .host{font:300 1.8rem/1.5 Cormorant,SerifML,serif}
 .compliments{color:var(--muted);margin:-1rem 0 2.5rem}
-@media (max-height:640px){#cover{gap:.9rem}#cover .mono{width:9rem}}
+@media (max-height:640px){#cover{gap:.6rem}.cover-title{line-height:1.4}}
+.art path.solid{fill:currentColor;stroke:none;opacity:0;transition:opacity 1.4s 1.3s}
+.art.in path.solid{opacity:1}
+@media (prefers-reduced-motion:reduce){.art path.solid{opacity:1}}
+.mono text:not(.amp){font-size:96px}
+.mono text{translate:0 5px}
+@media (max-height:480px){#cover{gap:.5rem}.seal{width:42svh}.flourish{display:none}}

@@ -26,15 +26,15 @@ body{{width:1200px;height:630px;overflow:hidden;background:#fbfaf6;color:#1b2621
 main{{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center}}
 .top{{font-size:30px;color:#a8854a;display:flex;align-items:center;gap:22px}}
 .top::before,.top::after{{content:"";width:70px;height:1px;background:#a8854a}}
-h1{{font:300 168px/1.2 Corm;margin:12px 0 4px;white-space:nowrap}}
-h1 i{{color:#a8854a;font-size:.55em;padding:0 .22em}}
+h1{{font:300 148px/1.2 Corm;margin:12px 0 4px;white-space:nowrap}}
+h1 i{{color:#a8854a;font-size:.45em;padding:0 .3em}}
 .kara{{width:560px;height:11px;border-block:solid #a8854a;border-width:4px 0 1px;margin:6px 0 30px}}
 .when{{font:300 52px Corm}}
 .where{{font-size:28px;color:#555d55;margin-top:12px}}
 </style>
 <img class="shade" src="{url('assets/photos/frond.png')}"><img class="shade two" src="{url('assets/photos/frond.png')}">
 {''.join(corner.format(k=k) for k in ('tl', 'tr', 'bl', 'br'))}
-<main><p class="top">Wedding invitation</p><h1>Shyam<i>&amp;</i>Swetha</h1><div class="kara"></div>
+<main><p class="top">Wedding invitation</p><h1>Shyam<i>weds</i>Swetha</h1><div class="kara"></div>
 <p class="when">Friday, 8 January 2027</p><p class="where">MP Hall, Mundappuram, Kolikkal</p></main>"""
 
 with tempfile.TemporaryDirectory() as tmp, sync_playwright() as p:

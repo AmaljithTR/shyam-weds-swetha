@@ -73,7 +73,36 @@
   const corner = () => svg("0 0 90 90",
     P("M2 88V2H88") + P("M9 70V9H70") + P("M9 46C34 46 46 34 46 9") + bud(23, 23, 11, 10) + leaf(33, 33, 18, 45));
 
-  const art = { lamp, crest, strand, rosette, shore, corner };
+  // filigree ring around the monogram: curls, leaves, sparkles and jasmine
+  const solid = (d) => `<path class="solid" d="${d}"/>`;
+  const wreath = () => {
+    const side =
+      P("M152 60C158 42 180 32 190 45C197 56 185 66 178 59C173 53 179 47 184 51") +
+      P("M153 50C158 40 166 36 172 38C178 41 174 48 169 45") +
+      solid("M158 61Q180 53 201 66Q180 59 158 61Z") +
+      solid("M151 50Q153 33 167 26Q158 37 151 50Z") +
+      solid("M188 62Q199 60 205 49Q203 65 188 62Z");
+    const unit = side + `<g transform="matrix(-1 0 0 1 300 0)">${side}</g>` + P("M150 62V34") +
+      solid("M150 8Q152 20 161 22Q152 24 150 36Q148 24 139 22Q148 20 150 8Z");
+    let s = "";
+    for (let k = 0; k < 8; k++) {
+      s += `<g transform="rotate(${k * 45} 150 150)">${unit}</g>`;
+      s += `<g transform="rotate(${k * 45 + 22.5} 150 150)">${bud(150, 36, 9, 0)}</g>`;
+    }
+    return svg("0 0 300 300", s);
+  };
+
+  // scrolled divider above and below the monogram
+  const flourish = () => {
+    const side =
+      P("M8 18H104") +
+      P("M104 18C116 18 118 7 128 8C137 9 136 20 128 19C123 18 123 12 128 13") +
+      P("M112 19C122 28 138 27 146 18") +
+      solid("M2 18Q7 16 8 13Q9 16 14 18Q9 20 8 23Q7 20 2 18Z");
+    return svg("0 0 300 36", side + `<g transform="matrix(-1 0 0 1 300 0)">${side}</g>` + bud(150, 15, 10, 0));
+  };
+
+  const art = { lamp, crest, strand, rosette, shore, corner, wreath, flourish };
   window.drawArt = () => document.querySelectorAll("[data-art]").forEach((n) => {
     n.classList.add("art");
     n.setAttribute("aria-hidden", "true");

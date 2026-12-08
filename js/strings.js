@@ -1,8 +1,8 @@
 // Fixed wording on the page, in both languages.
 window.STRINGS = {
   en: {
-    title: "Shyam weds Swetha", invitation: "Wedding invitation", withLove: "With love", compliments: "With compliments", enquiries: "For enquiries", blessing: "Om Sri Maha Ganapathaye Namah", allWelcome: "All are welcome", open: "Open invitation", and: "and",
-    married: "are getting married on",
+    title: "Shyam weds Swetha", invitation: "Wedding invitation", withLove: "With love", compliments: "With compliments", enquiries: "For enquiries", blessing: "Om Sri Maha Ganapathaye Namah", allWelcome: "All are welcome", open: "Open invitation", and: "weds",
+    married: "Wedding on",
     statement: "On the occasion of their marriage, we warmly invite you and your family to a reception at MP Hall Auditorium the same day, from 4 pm.",
     celebrations: "The celebrations", directions: "Get directions",
     until: "Until the muhurtham", arrived: "The day is here",
