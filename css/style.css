@@ -215,5 +215,5 @@ html:lang(ml) figcaption{font-size:1.5rem}
 
 /* designer credit: bottom left corner at the very end of the page */
 footer{position:relative}
-#credit{position:absolute;left:1rem;bottom:calc(1.5rem + env(safe-area-inset-bottom));color:var(--muted);font:300 .72rem/1.6 Jost,sans-serif;text-decoration:none}
-#credit:hover{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+#credit{position:absolute;left:.5rem;bottom:calc(1rem + env(safe-area-inset-bottom));padding:.6rem .5rem;color:var(--muted);font:300 .72rem/1.6 Jost,sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+#credit:hover{color:var(--ink)}
