@@ -107,6 +107,7 @@
     words = T[lang].statement.split(" ").map((w) => el("span", { textContent: w }));
     statement.replaceChildren(...words.flatMap((w) => [w, " "]));
     thumbs.forEach((img, i) => (img.alt = say(D.gallery[i].alt)));
+    $$("#dots button").forEach((d, i) => d.setAttribute("aria-label", say(D.gallery[i].alt)));
     Object.assign($("#lang"), lang === "en" ? { textContent: "മലയാളം", lang: "ml" } : { textContent: "English", lang: "en" });
     sync();
   };
@@ -146,6 +147,25 @@
 
   // Scroll-linked: words light up, gallery slides sideways, hero shadow drifts
   const moments = $(".moments"), track = $("#gallery"), shade = $(".shade");
+  // same test as the stylesheet: only mouse-driven wide screens tie the gallery to page scroll
+  const glide = matchMedia("(min-width: 900px) and (pointer: fine) and (prefers-reduced-motion: no-preference)");
+  const slides = [...track.children];
+  const centre = (n) => n.offsetLeft - (track.clientWidth - n.offsetWidth) / 2;
+  const dots = slides.map((slide, i) => {
+    const dot = el("button", { type: "button" });
+    dot.onclick = () => track.scrollTo({ left: centre(slide), behavior: still.matches ? "auto" : "smooth" });
+    $("#dots").append(dot);
+    return dot;
+  });
+  const mark = () => {
+    const gaps = slides.map((n) => Math.abs(centre(n) - track.scrollLeft));
+    const current = gaps.indexOf(Math.min(...gaps));
+    slides.forEach((n, i) => n.classList.toggle("active", i === current));
+    dots.forEach((d, i) => d.setAttribute("aria-current", String(i === current)));
+  };
+  track.addEventListener("scroll", mark, { passive: true });
+  addEventListener("resize", mark);
+  mark();
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const clamp = (v) => Math.min(1, Math.max(0, v));
   let queued = false;
@@ -155,18 +175,19 @@
     const s = statement.getBoundingClientRect();
     const lit = clamp((vh * 0.85 - s.top) / (s.height + vh * 0.25)) * words.length;
     words.forEach((w, i) => w.classList.toggle("on", i < lit));
-    if (still.matches) { track.style.transform = ""; return; }
+    if (!still.matches) shade.style.translate = `0 ${Math.min(scrollY, vh) * 0.25}px`;
+    if (!glide.matches) { track.style.transform = ""; return; }
+    track.scrollLeft = 0;
     const m = moments.getBoundingClientRect();
     const travel = Math.max(0, track.scrollWidth - document.documentElement.clientWidth);
     track.style.transform = `translateX(${-clamp(-m.top / (m.height - vh)) * travel}px)`;
-    shade.style.translate = `0 ${Math.min(scrollY, vh) * 0.25}px`;
   };
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
   addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   // keyboard users: bring a focused photo into view
   track.addEventListener("focusin", (e) => {
-    if (still.matches) return;
+    if (!glide.matches) return;
     const items = [...track.children], i = items.indexOf(e.target);
     const top = moments.offsetTop + (moments.offsetHeight - innerHeight) * (i / (items.length - 1));
     if (e.target.matches(":focus-visible")) scrollTo({ top });

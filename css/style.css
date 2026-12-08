@@ -77,13 +77,13 @@ figcaption{font-size:2rem;margin-top:.5rem}
 /* events */
 .days{background:var(--sand)}
 .days h2{margin-bottom:3rem}
-.event{display:grid;grid-template-columns:minmax(0,15rem) 1fr;gap:2rem 4rem;padding:3.5rem 0;border-top:1px solid #a8854a66;max-width:62rem}
+.event{display:grid;grid-template-columns:1fr;gap:2rem 4rem;padding:3.5rem 0;border-top:1px solid #a8854a66;max-width:62rem}
 .date b{display:block;font-size:clamp(7rem,20vw,11rem);line-height:.85;color:var(--gold)}
 .date span{display:block;font-size:1.05rem;margin-top:.5rem}
 .event h3{font-size:3.2rem}
 .event .venue{font:300 1.8rem/1.3 Cormorant,SerifML,serif;margin-top:1.5rem}
 .actions{display:flex;flex-wrap:wrap;gap:.75rem 1.75rem;align-items:center;margin-top:1.75rem}
-@media (max-width:640px){.event{grid-template-columns:1fr}}
+@media (min-width:641px){.event{grid-template-columns:minmax(0,15rem) 1fr}}
 
 .count{text-align:center}
 #countdown{display:flex;justify-content:center;margin-top:2.5rem}
@@ -91,14 +91,30 @@ figcaption{font-size:2rem;margin-top:.5rem}
 #countdown div:first-child{border:0}
 #countdown b{display:block;color:var(--ink);font-size:clamp(3rem,11vw,6rem);line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
 
-/* gallery: scrolls sideways as the page scrolls down */
-.moments{padding:0;background:var(--ink);color:var(--white);height:260vh}
-.pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;justify-content:center;gap:2rem;overflow:hidden}
-.pin h2{padding:0 clamp(1.5rem,7vw,7rem)}
-#gallery{display:flex;gap:1.25rem;width:max-content;padding:0 clamp(1.5rem,7vw,7rem);will-change:transform}
-#gallery button{border:0;padding:0;background:none;width:min(72vw,26rem,45svh);aspect-ratio:3/4;overflow:hidden}
+/* gallery, phones first: a swipe carousel. Vertical swipes scroll the page as usual. */
+.moments{padding:4.5rem 0;background:var(--ink);color:var(--white)}
+.pin{display:flex;flex-direction:column;gap:1.75rem}
+.pin h2{padding:0 clamp(1.5rem,7vw,7rem);text-align:center}
+#gallery{--w:min(72vw,20rem,52svh);position:relative;display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 calc(50% - var(--w) / 2)}
+#gallery::-webkit-scrollbar{display:none}
+#gallery button{flex:0 0 var(--w);aspect-ratio:3/4;border:0;padding:0;background:none;overflow:hidden;border-radius:999px 999px 0 0;scroll-snap-align:center;scale:.9;opacity:.45;transition:scale .6s var(--ease),opacity .4s}
+#gallery button.active{scale:1;opacity:1}
 #gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .8s var(--ease)}
-#gallery button:hover img{scale:1.06}
+#dots{display:flex;justify-content:center}
+#dots button{width:2.5rem;height:2.5rem;border:0;background:none;display:grid;place-items:center}
+#dots button::before{content:"";width:6px;height:6px;border-radius:99px;background:#fbfaf655;transition:width .4s var(--ease),background .4s}
+#dots button[aria-current=true]::before{width:22px;background:var(--gold)}
+
+/* wide screens with a mouse: the photos glide sideways as the page scrolls */
+@media (min-width:900px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  .moments{padding:0;height:260vh}
+  .pin{position:sticky;top:0;height:100vh;height:100svh;justify-content:center;gap:2rem;overflow:hidden}
+  .pin h2{text-align:left}
+  #gallery{--w:min(26rem,45svh);width:max-content;overflow:visible;gap:1.25rem;padding:0 clamp(1.5rem,7vw,7rem);will-change:transform}
+  #gallery button{scale:1;opacity:1;border-radius:0}
+  #gallery button:hover img{scale:1.06}
+  #dots{display:none}
+}
 dialog{margin:auto;border:0;background:var(--white);padding:.75rem;text-align:center;max-width:92vw}
 dialog img{display:block;width:30rem;max-width:100%;max-height:75svh;object-fit:contain;margin:0 auto .75rem}
 dialog::backdrop{background:#101612e6}
@@ -123,8 +139,6 @@ footer h2{max-width:14em;margin:1rem auto 3.5rem}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .mono circle{stroke-dashoffset:0}.mono text{opacity:1}
   #statement span{opacity:1}
-  .moments{height:auto}.pin{position:static;height:auto;padding:4rem 0}
-  #gallery{width:auto;overflow-x:auto}
 }
 .date b{font-variant-numeric:lining-nums;line-height:1}
 .hero{padding-bottom:5.5rem}
