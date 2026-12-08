@@ -217,3 +217,5 @@ html:lang(ml) figcaption{font-size:1.5rem}
 footer{position:relative}
 #credit{position:absolute;left:.5rem;bottom:calc(1rem + env(safe-area-inset-bottom));padding:.6rem .5rem;color:var(--muted);font:300 .72rem/1.6 Jost,sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
 #credit:hover{color:var(--ink)}
+/* couple portraits: warm, muted tones to sit with the ivory and gold (also applies to future photos) */
+.frame img{filter:saturate(.76) sepia(.1) contrast(.97) brightness(1.03)}

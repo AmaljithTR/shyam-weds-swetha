@@ -1,6 +1,6 @@
 // Wedding details, taken from the printed invitation.
 // Text written as { en: "...", ml: "..." } needs both English and Malayalam.
-// The photos are still placeholders.
+// The groom and bride portraits are temporary crops from a couple photo.
 window.INVITE = {
   groom: {
     name: { en: "Shyam", ml: "ശ്യാം" },
@@ -36,11 +36,13 @@ window.INVITE = {
       map: "https://maps.app.goo.gl/4DfVKLKUkargKHN89" }
   ],
 
+  // "focus" says which part of a photo stays in view inside its frame (across, down)
   gallery: [
-    { src: "assets/photos/backwater.jpg", alt: { en: "Misty backwater at sunrise", ml: "പ്രഭാതത്തിലെ കായൽ" } },
-    { src: "assets/photos/jasmine.jpg", alt: { en: "Jasmine flowers", ml: "മുല്ലപ്പൂക്കൾ" } },
-    { src: "assets/photos/lamp.jpg", alt: { en: "A lit lamp", ml: "തെളിഞ്ഞ വിളക്ക്" } },
-    { src: "assets/photos/kasavu.jpg", alt: { en: "Kasavu handloom", ml: "കസവ് വസ്ത്രം" } }
+    { src: "assets/photos/paddy.jpg", focus: "50% 70%", alt: { en: "Shyam and Swetha beside a paddy field", ml: "വയലരികിൽ ശ്യാമും ശ്വേതയും" } },
+    { src: "assets/photos/bench.jpg", focus: "50% 62%", alt: { en: "Sitting together, smiling at each other", ml: "പുഞ്ചിരിയോടെ ഒരുമിച്ചിരിക്കുന്നു" } },
+    { src: "assets/photos/tree.jpg", focus: "50% 80%", alt: { en: "Standing together under a tree", ml: "മരത്തണലിൽ ഒരുമിച്ച്" } },
+    { src: "assets/photos/bike.jpg", focus: "50% 25%", alt: { en: "With a motorcycle, in black and white", ml: "ബൈക്കിനരികെ, കറുപ്പിലും വെളുപ്പിലും" } },
+    { src: "assets/photos/ride.jpg", focus: "50% 55%", alt: { en: "Seated on a motorcycle", ml: "ബൈക്കിൽ ഒരുമിച്ച്" } }
   ],
 
   host: {

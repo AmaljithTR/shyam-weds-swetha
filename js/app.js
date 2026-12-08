@@ -71,6 +71,7 @@
   const viewer = $("#viewer");
   const thumbs = D.gallery.map((p) => {
     const img = el("img", { src: p.src, loading: "lazy" });
+    img.style.objectPosition = p.focus || "50% 50%";
     const b = el("button", { type: "button" }, img);
     b.onclick = () => { Object.assign(viewer.querySelector("img"), { src: p.src, alt: say(p.alt) }); viewer.showModal(); };
     $("#gallery").append(b);
@@ -143,6 +144,7 @@
     document.title = T[lang].title;
     $$("[data-t]").forEach((n) => (n.textContent = T[lang][n.dataset.t]));
     $$("[data-f]").forEach((n) => (n.textContent = say(get(n.dataset.f))));
+    $$("[data-alt]").forEach((n) => (n.alt = say(get(n.dataset.alt))));
     words = T[lang].statement.split(" ").map((w) => el("span", { textContent: w }));
     statement.replaceChildren(...words.flatMap((w) => [w, " "]));
     thumbs.forEach((img, i) => (img.alt = say(D.gallery[i].alt)));

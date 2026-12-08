@@ -14,4 +14,4 @@ Run `python3 -m http.server 8000` in this folder and open http://localhost:8000
 - **Link preview (WhatsApp and other apps):** the `og:` lines at the top of `index.html`, and the picture `assets/share.jpg` (redraw it with `tools/make_share_image.py`). The `og:url` and `og:image` lines must match the real web address of the site
 
 Names, dates and venue come from the printed invitation. Check them before sharing.
-The photos are generated placeholders, and the music is the family's chosen track.
+The groom and bride portraits are temporary crops from a couple photo, and the music is the family's chosen track.
