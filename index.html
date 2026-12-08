@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Shyam weds Swetha</title>
+<meta name="description" content="Wedding invitation: Shyam and Swetha, Friday 8 January 2027, MP Hall, Mundappuram, Kolikkal">
+<meta name="theme-color" content="#fbfaf6">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="closed">
+
+<button id="lang" type="button"></button>
+
+<div id="cover">
+  <i class="corner tl" data-art="corner"></i><i class="corner tr" data-art="corner"></i>
+  <i class="corner bl" data-art="corner"></i><i class="corner br" data-art="corner"></i>
+  <p class="accent cover-title" data-t="invitation"></p>
+  <svg class="mono" viewBox="0 0 200 200" aria-hidden="true">
+    <circle cx="100" cy="100" r="94" pathLength="1"/><circle cx="100" cy="100" r="87" pathLength="1"/>
+    <text x="68" y="108">S</text><text class="amp" x="100" y="118">&amp;</text><text x="133" y="128">S</text>
+  </svg>
+  <p class="cover-names"><span data-f="groom.name"></span> <span data-t="and"></span> <span data-f="bride.name"></span></p>
+  <button id="open" type="button" data-t="open"></button>
+</div>
+
+<button id="music" type="button" aria-pressed="false" hidden><i></i><i></i><i></i></button>
+
+<main>
+  <header class="hero">
+    <img class="shade" src="assets/photos/frond.png" alt="">
+    <p class="accent blessing rise" data-t="blessing"></p>
+    <h1>
+      <span class="line"><span data-f="groom.name"></span></span>
+      <span class="line and"><span data-t="and"></span></span>
+      <span class="line second"><span data-f="bride.name"></span></span>
+    </h1>
+    <div class="hero-foot rise">
+      <p><span data-t="married"></span><br><b data-f="events.0.date"></b></p>
+    </div>
+  </header>
+
+  <div class="kara" data-in></div>
+
+  <section class="words">
+    <div class="crest" data-art="crest"></div>
+    <p id="statement"></p>
+    <div class="families">
+      <div data-in><h3 data-f="groom.name"></h3><p data-f="groom.parents"></p><p class="muted" data-f="groom.home"></p></div>
+      <div data-in><h3 data-f="bride.name"></h3><p data-f="bride.parents"></p><p class="muted" data-f="bride.home"></p></div>
+    </div>
+    <i class="strand left" data-art="strand"></i><i class="strand right" data-art="strand"></i>
+  </section>
+
+  <section class="couple">
+    <figure data-in><div class="arch"><div class="frame"><img data-src="groom.photo" alt=""></div></div><figcaption data-f="groom.name"></figcaption></figure>
+    <figure data-in><div class="arch"><div class="frame"><img data-src="bride.photo" alt=""></div></div><figcaption data-f="bride.name"></figcaption></figure>
+  </section>
+
+  <section class="days">
+    <h2 data-in data-t="celebrations"></h2>
+    <div id="events"></div>
+  </section>
+
+  <section class="count">
+    <div class="rosette" data-art="rosette"></div>
+    <h2 id="count-title" data-in data-t="until"></h2>
+    <div id="countdown" role="timer"></div>
+  </section>
+
+  <section class="moments">
+    <div class="pin">
+      <h2 data-t="moments"></h2>
+      <div id="gallery"></div>
+    </div>
+  </section>
+
+  <div class="kara" data-in></div>
+
+  <footer>
+    <div class="shore" data-art="shore"></div>
+    <p class="accent" data-in data-t="allWelcome"></p>
+    <h2 data-in data-t="welcome"></h2>
+    <div id="contacts">
+      <div><p class="muted" data-t="withLove"></p><p class="host" data-f="host.name"></p><p data-f="host.place"></p></div>
+      <div><p class="muted" data-t="enquiries"></p><p><a id="phone"></a></p></div>
+    </div>
+    <p class="compliments"><span data-t="compliments"></span>: <span data-f="compliments"></span></p>
+    <button id="share" type="button" class="btn" data-t="share"></button>
+    <p id="share-msg" role="status"></p>
+  </footer>
+</main>
+
+<dialog id="viewer"><img alt=""><form method="dialog"><button class="btn" data-t="close"></button></form></dialog>
+<audio id="song" loop preload="auto"></audio>
+<script src="js/config.js"></script>
+<script src="js/strings.js"></script>
+<script src="js/art.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
