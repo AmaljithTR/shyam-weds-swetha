@@ -7,7 +7,7 @@
   // language: ?lang=ml in the link wins, then the last choice on this device
   let lang = new URLSearchParams(location.search).get("lang");
   try { lang = lang || localStorage.getItem("lang"); } catch {}
-  if (!T[lang]) lang = "en";
+  if (!T[lang]) lang = "ml";
   const say = (v) => (typeof v === "string" ? v : v[lang]);
   const el = (tag, props = {}, ...kids) => {
     const n = Object.assign(document.createElement(tag), props);
