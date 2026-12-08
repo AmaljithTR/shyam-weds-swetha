@@ -72,6 +72,6 @@ os.makedirs('assets/music', exist_ok=True)
 with wave.open('assets/music/tmp.wav', 'wb') as f:
     f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR)
     f.writeframes((out * 32767).astype('<i2').tobytes())
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i','assets/music/tmp.wav','-b:a','128k','assets/music/theme.mp3'], check=True)
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i','assets/music/tmp.wav','-b:a','128k','assets/music/generated.mp3'], check=True)
 os.remove('assets/music/tmp.wav')
 print('seconds', total/SR, 'rms', np.sqrt((out**2).mean()))
