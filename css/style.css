@@ -103,30 +103,41 @@ figcaption{font-size:2rem;margin-top:.5rem}
 #countdown div:first-child{border:0}
 #countdown b{display:block;color:var(--ink);font-size:clamp(3rem,11vw,6rem);line-height:1.1;font-variant-numeric:lining-nums tabular-nums}
 
-/* gallery, phones first: a swipe carousel. Vertical swipes scroll the page as usual. */
-.moments{padding:4.5rem 0;background:var(--ink);color:var(--white)}
-.pin{display:flex;flex-direction:column;gap:1.75rem}
-.pin h2{padding:0 clamp(1.5rem,7vw,7rem);text-align:center}
-#gallery{--w:min(72vw,20rem,52svh);position:relative;display:flex;gap:.75rem;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 calc(50% - var(--w) / 2)}
-#gallery::-webkit-scrollbar{display:none}
-#gallery button{flex:0 0 var(--w);aspect-ratio:3/4;border:0;padding:0;background:none;overflow:hidden;border-radius:999px 999px 0 0;scroll-snap-align:center;scale:.9;opacity:.45;transition:scale .6s var(--ease),opacity .4s}
-#gallery button.active{scale:1;opacity:1}
-#gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:scale .8s var(--ease)}
-#dots{display:flex;justify-content:center}
-#dots button{width:2.5rem;height:2.5rem;border:0;background:none;display:grid;place-items:center}
-#dots button::before{content:"";width:6px;height:6px;border-radius:99px;background:#fbfaf655;transition:width .4s var(--ease),background .4s}
-#dots button[aria-current=true]::before{width:22px;background:var(--gold)}
+/* moments: a photo album that scrolls with the page. Shapes repeat every five photos. */
+.moments{padding:4.5rem 1.5rem 5.5rem;text-align:center;overflow:hidden}
+.moments .flourish{display:block;width:11rem;margin:.75rem auto 3rem}
+#gallery{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));row-gap:3.5rem;max-width:26rem;margin:0 auto}
+#gallery button{--r:0px;position:relative;border:0;padding:0;background:none;display:block;width:100%;grid-column:1/-1;cursor:pointer}
+#gallery .win{display:block;overflow:hidden;aspect-ratio:3/4;border-radius:var(--r);clip-path:inset(100% 0 0 0 round var(--r));transition:clip-path 1.5s var(--ease)}
+#gallery .in .win{clip-path:inset(0 0 0 0 round var(--r))}
+#gallery img{width:100%;height:100%;object-fit:cover;display:block;scale:1.12;translate:0 var(--drift,0%);filter:saturate(.84) sepia(.07) contrast(.98) brightness(1.02)}
+#gallery button::after{content:"";position:absolute;inset:-9px;border:1px solid #a8854a80;border-radius:var(--r);pointer-events:none;opacity:0;transition:opacity 1.2s .6s}
+#gallery button.in::after{opacity:1}
+/* 1: tall arch */
+#gallery button:nth-child(5n+1){--r:999px 999px 0 0;width:calc(100% - 18px);justify-self:center}
+#gallery button:nth-child(5n+1) .win{aspect-ratio:2/3}
+/* 2 and 3: a pair of prints, one stepping down into the other */
+#gallery button:nth-child(5n+2){grid-column:1/9}
+#gallery button:nth-child(5n+3){grid-column:5/13;margin-top:-7rem;z-index:1}
+#gallery button:nth-child(5n+2)::after,#gallery button:nth-child(5n+3)::after{display:none}
+#gallery button:nth-child(5n+3) .win{border:7px solid var(--white)}
+/* 4: edge to edge */
+#gallery button:nth-child(5n+4){width:100vw;justify-self:center}
+#gallery button:nth-child(5n+4) .win{aspect-ratio:4/5}
+#gallery button:nth-child(5n+4)::after{inset:12px;border-color:#fbfaf6a6}
+/* 5: arch turned over, closing the album */
+#gallery button:nth-child(5n){--r:0 0 999px 999px;width:82%;justify-self:center;margin-block:9px}
 
-/* wide screens with a mouse: the photos glide sideways as the page scrolls */
-@media (min-width:900px) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  .moments{padding:0;height:260vh}
-  .pin{position:sticky;top:0;height:100vh;height:100svh;justify-content:center;gap:2rem;overflow:hidden}
-  .pin h2{text-align:left}
-  #gallery{--w:min(26rem,45svh);width:max-content;overflow:visible;gap:1.25rem;padding:0 clamp(1.5rem,7vw,7rem);will-change:transform}
-  #gallery button{scale:1;opacity:1;border-radius:0}
-  #gallery button:hover img{scale:1.06}
-  #dots{display:none}
+@media (min-width:800px){
+  #gallery{max-width:62rem;column-gap:1.5rem;row-gap:6rem;align-items:center}
+  #gallery button:nth-child(5n+1){grid-column:1/6;width:100%}
+  #gallery button:nth-child(5n+2){grid-column:6/10;align-self:start}
+  #gallery button:nth-child(5n+3){grid-column:10/13;margin-top:0;align-self:end}
+  #gallery button:nth-child(5n+4){grid-column:1/8;width:100%}
+  #gallery button:nth-child(5n+4)::after{inset:14px}
+  #gallery button:nth-child(5n){grid-column:8/13}
 }
+@media (prefers-reduced-motion:reduce){#gallery img{scale:1;translate:none}#gallery .win{clip-path:inset(0 round var(--r));transition:none}}
 dialog{margin:auto;border:0;background:var(--white);padding:.75rem;text-align:center;max-width:92vw}
 dialog img{display:block;width:30rem;max-width:100%;max-height:75svh;object-fit:contain;margin:0 auto .75rem}
 dialog::backdrop{background:#101612e6}
