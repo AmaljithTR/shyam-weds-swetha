@@ -24,7 +24,7 @@ window.INVITE = {
       time: { en: "Muhurtham between 12:00 and 12:30 pm", ml: "മുഹൂർത്തം പകൽ 12.00-നും 12.30-നും മദ്ധ്യേ" },
       venue: { en: "MP Hall", ml: "എം.പി. ഹാൾ" },
       address: { en: "Mundappuram, Kolikkal", ml: "മുണ്ടപ്പുറം, കോളിക്കൽ" },
-      map: "https://share.google/kiqcSBvvwCA3Wl4Oi" },
+      map: "https://maps.app.goo.gl/4DfVKLKUkargKHN89" },
     { id: "reception",
       start: "2027-01-08T16:00:00+05:30",
       title: { en: "Reception", ml: "സൗഹൃദ വിരുന്ന്" },
@@ -33,7 +33,7 @@ window.INVITE = {
       time: { en: "From 4:00 pm", ml: "വൈകുന്നേരം 4 മണി മുതൽ" },
       venue: { en: "MP Hall Auditorium", ml: "എം.പി. ഹാൾ ഓഡിറ്റോറിയം" },
       address: { en: "Mundappuram, Kolikkal", ml: "മുണ്ടപ്പുറം, കോളിക്കൽ" },
-      map: "https://share.google/kiqcSBvvwCA3Wl4Oi" }
+      map: "https://maps.app.goo.gl/4DfVKLKUkargKHN89" }
   ],
 
   gallery: [
