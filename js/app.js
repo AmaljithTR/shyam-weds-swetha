@@ -79,20 +79,59 @@
 
   Object.assign($("#phone"), { textContent: D.phone, href: "tel:" + D.phone.replace(/\s/g, "") });
 
-  // Music
+  // Music. Web Audio repeats the loop sample-accurately, with no gap between rounds.
+  // The plain <audio> element is only a fallback for where Web Audio can't load the file.
   const song = $("#song"), toggle = $("#music");
-  song.src = D.music;
-  song.volume = 0.6;
+  const { src, loopStart = 0, loopEnd = 0 } = D.music;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  const bytes = Ctx
+    ? fetch(src).then((r) => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); })
+    : Promise.reject(new Error("no Web Audio"));
+  bytes.catch(() => {});
+  let ctx, loading, wanted = false, plain = false;
+  const playing = () => wanted && (plain ? !song.paused : ctx?.state === "running");
   const sync = () => {
-    toggle.setAttribute("aria-pressed", String(!song.paused));
-    toggle.setAttribute("aria-label", song.paused ? T[lang].play : T[lang].pause);
+    toggle.setAttribute("aria-pressed", String(playing()));
+    toggle.setAttribute("aria-label", playing() ? T[lang].pause : T[lang].play);
   };
-  song.onplay = song.onpause = sync;
-  const play = () => song.play().catch(sync);
+  const usePlain = () => {
+    plain = true;
+    song.src = src;
+    song.loop = true;
+    song.onplay = song.onpause = sync;
+    song.ontimeupdate = () => { if (loopEnd && song.currentTime >= loopEnd) song.currentTime -= loopEnd - loopStart; };
+    song.addEventListener("loadedmetadata", () => (song.currentTime = loopStart), { once: true });
+  };
+  const play = () => {
+    wanted = true;
+    if (plain) return song.play().catch(sync);
+    if (!ctx) {
+      // let iPhones play it even with the ring switch on silent, like any media
+      if (navigator.audioSession) navigator.audioSession.type = "playback";
+      try { ctx = new Ctx(); } catch { usePlain(); return play(); }
+      ctx.onstatechange = sync;
+    }
+    ctx.resume().then(sync);   // must be called directly from the tap
+    loading ||= bytes
+      .then((data) => new Promise((ok, fail) => ctx.decodeAudioData(data, ok, fail)))
+      .then((buffer) => {
+        const node = Object.assign(ctx.createBufferSource(), { buffer, loop: true, loopStart, loopEnd });
+        node.connect(ctx.destination);
+        node.start(0, loopStart);
+        sync();
+      })
+      .catch(() => { usePlain(); if (wanted) play(); });
+  };
+  const pause = () => {
+    wanted = false;
+    if (plain) song.pause();
+    else ctx?.suspend().then(sync);
+    sync();
+  };
   let resume = false;
-  toggle.onclick = () => (song.paused ? play() : song.pause());
+  toggle.onclick = () => (playing() ? pause() : play());
   document.addEventListener("visibilitychange", () => {
-    if (document.hidden) { resume = !song.paused; song.pause(); }
+    if (document.hidden) { resume = wanted; pause(); }
     else if (resume) play();
   });
 

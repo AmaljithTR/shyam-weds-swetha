@@ -50,5 +50,7 @@ window.INVITE = {
   compliments: { en: "Bhaskaran", ml: "ഭാസ്കരൻ" },
   phone: "+91 90485 71536",
 
-  music: "assets/music/theme.mp3"
+  // The file carries one second of wrap-around at each end; loopStart and loopEnd (seconds)
+  // mark the part that repeats. For a different track, remove them to repeat the whole file.
+  music: { src: "assets/music/theme.mp3", loopStart: 1.0, loopEnd: 12.034286 }
 };
